@@ -1,0 +1,305 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-22T05:37:47.367Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 9,
+    "implemented": 8,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Create a homepage with a hero section featuring a search bar for restaurants and dishes, prominent call-to-action buttons, and featured restaurant cards displaying restaurant images, names, cuisine types, ratings, and estimated delivery times",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/components/HeroSection.tsx",
+          "frontend/src/components/RestaurantCard.tsx",
+          "frontend/src/hooks/useRestaurants.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/components/HeroSection.tsx",
+          "frontend/src/components/RestaurantCard.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Implement a restaurant listing page with filters for cuisine type, rating, delivery time, and price range, displaying restaurant cards in a grid layout with sorting options (popularity, rating, delivery time, cost)",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/RestaurantListingPage.tsx",
+          "frontend/src/components/FilterSidebar.tsx",
+          "frontend/src/components/SortingDropdown.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/RestaurantListingPage.tsx",
+          "frontend/src/components/FilterSidebar.tsx",
+          "frontend/src/components/SortingDropdown.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Create a restaurant detail page showing restaurant banner, menu categorized by sections (appetizers, mains, desserts, beverages), dish cards with images, names, descriptions, prices, and customization options, with an add-to-cart button for each dish",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/RestaurantDetailPage.tsx",
+          "frontend/src/components/MenuItemCard.tsx",
+          "frontend/src/components/CustomizationModal.tsx",
+          "frontend/src/context/CartContext.tsx",
+          "frontend/src/hooks/useRestaurant.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/RestaurantDetailPage.tsx",
+          "frontend/src/components/MenuItemCard.tsx",
+          "frontend/src/components/CustomizationModal.tsx",
+          "frontend/src/context/CartContext.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Implement a shopping cart sidebar/panel that shows selected items, quantities, item customizations, subtotal, delivery fee, taxes, and total amount, with the ability to modify quantities or remove items",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/CartSidebar.tsx",
+          "frontend/src/components/CartButton.tsx",
+          "frontend/src/components/CartItem.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/CartSidebar.tsx",
+          "frontend/src/components/CartButton.tsx",
+          "frontend/src/components/CartItem.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Create a checkout flow with delivery address input, payment method selection, order summary review, and order confirmation page with order ID and estimated delivery time",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/CheckoutPage.tsx",
+          "frontend/src/components/AddressForm.tsx",
+          "frontend/src/components/PaymentMethodSelector.tsx",
+          "frontend/src/pages/OrderConfirmationPage.tsx",
+          "frontend/src/hooks/useUserAddresses.ts",
+          "frontend/src/hooks/usePlaceOrder.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/CheckoutPage.tsx",
+          "frontend/src/components/AddressForm.tsx",
+          "frontend/src/components/PaymentMethodSelector.tsx",
+          "frontend/src/pages/OrderConfirmationPage.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Implement user authentication using Internet Identity to enable users to save addresses, view order history, and manage their profile",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/LoginButton.tsx",
+          "frontend/src/components/ProfileSetupModal.tsx",
+          "frontend/src/pages/ProfilePage.tsx",
+          "frontend/src/pages/OrderHistoryPage.tsx",
+          "frontend/src/hooks/useUserProfile.ts",
+          "frontend/src/hooks/useUserOrders.ts",
+          "frontend/src/components/Header.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/LoginButton.tsx",
+          "frontend/src/components/ProfileSetupModal.tsx",
+          "frontend/src/pages/ProfilePage.tsx",
+          "frontend/src/pages/OrderHistoryPage.tsx",
+          "frontend/src/components/Header.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Create backend data models and CRUD operations for restaurants (name, description, cuisine types, rating, delivery time, menu items), menu items (name, description, price, category, image, customization options), and orders (user ID, items, delivery address, status, total amount, timestamp)",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Implement order tracking functionality showing order status (placed, preparing, out for delivery, delivered) with a visual progress indicator and estimated delivery countdown",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/OrderTrackingPage.tsx",
+          "frontend/src/components/OrderStatusIndicator.tsx",
+          "frontend/src/components/DeliveryCountdown.tsx",
+          "frontend/src/hooks/useOrderTracking.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/OrderTrackingPage.tsx",
+          "frontend/src/components/OrderStatusIndicator.tsx",
+          "frontend/src/components/DeliveryCountdown.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Design the interface with a vibrant, food-focused visual theme featuring warm orange and red accent colors, appetizing food photography, clean modern typography, generous whitespace, and smooth transitions that create an inviting and professional food ordering experience",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/Layout.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/Layout.tsx",
+          "frontend/src/App.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/blob-storage/Mixin.mo",
+    "backend/blob-storage/Storage.mo",
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/empty-cart.dim_300x300.png",
+    "frontend/public/assets/generated/hero-banner.dim_1920x600.png",
+    "frontend/public/assets/generated/order-success.dim_400x400.png",
+    "frontend/public/assets/generated/restaurant-placeholder.dim_400x300.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/AddressForm.tsx",
+    "frontend/src/components/CartButton.tsx",
+    "frontend/src/components/CartItem.tsx",
+    "frontend/src/components/CartSidebar.tsx",
+    "frontend/src/components/CustomizationModal.tsx",
+    "frontend/src/components/DeliveryCountdown.tsx",
+    "frontend/src/components/FilterSidebar.tsx",
+    "frontend/src/components/Header.tsx",
+    "frontend/src/components/HeroSection.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/components/LoginButton.tsx",
+    "frontend/src/components/MenuItemCard.tsx",
+    "frontend/src/components/OrderStatusIndicator.tsx",
+    "frontend/src/components/PaymentMethodSelector.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/RestaurantCard.tsx",
+    "frontend/src/components/SortingDropdown.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/context/CartContext.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/CheckoutPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/OrderConfirmationPage.tsx",
+    "frontend/src/pages/OrderHistoryPage.tsx",
+    "frontend/src/pages/OrderTrackingPage.tsx",
+    "frontend/src/pages/ProfilePage.tsx",
+    "frontend/src/pages/RestaurantDetailPage.tsx",
+    "frontend/src/pages/RestaurantListingPage.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-homepage-with-a-hero-section-featuring-a-search-bar-for-restaurants-and-dishes-prominent-call-to-action-buttons-and-featured-restaurant-cards-displaying-restaurant-images-names-cuisine-types-ratings-and-estimated-delivery-times",
+      "featureTitle": "Create a homepage with a hero section featuring a search bar for restaurants and dishes, prominent call-to-action buttons, and featured restaurant cards displaying restaurant images, names, cuisine types, ratings, and estimated delivery times",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/HeroSection.tsx",
+        "frontend/src/components/RestaurantCard.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-restaurant-listing-page-with-filters-for-cuisine-type-rating-delivery-time-and-price-range-displaying-restaurant-cards-in-a-grid-layout-with-sorting-options-popularity-rating-delivery-time-cost",
+      "featureTitle": "Implement a restaurant listing page with filters for cuisine type, rating, delivery time, and price range, displaying restaurant cards in a grid layout with sorting options (popularity, rating, delivery time, cost)",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/FilterSidebar.tsx",
+        "frontend/src/components/SortingDropdown.tsx",
+        "frontend/src/pages/RestaurantListingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-restaurant-detail-page-showing-restaurant-banner-menu-categorized-by-sections-appetizers-mains-desserts-beverages-dish-cards-with-images-names-descriptions-prices-and-customization-options-with-an-add-to-cart-button-for-each-dish",
+      "featureTitle": "Create a restaurant detail page showing restaurant banner, menu categorized by sections (appetizers, mains, desserts, beverages), dish cards with images, names, descriptions, prices, and customization options, with an add-to-cart button for each dish",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/CustomizationModal.tsx",
+        "frontend/src/components/MenuItemCard.tsx",
+        "frontend/src/context/CartContext.tsx",
+        "frontend/src/pages/RestaurantDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-shopping-cart-sidebar-panel-that-shows-selected-items-quantities-item-customizations-subtotal-delivery-fee-taxes-and-total-amount-with-the-ability-to-modify-quantities-or-remove-items",
+      "featureTitle": "Implement a shopping cart sidebar/panel that shows selected items, quantities, item customizations, subtotal, delivery fee, taxes, and total amount, with the ability to modify quantities or remove items",
+      "files": [
+        "frontend/src/components/CartButton.tsx",
+        "frontend/src/components/CartItem.tsx",
+        "frontend/src/components/CartSidebar.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-checkout-flow-with-delivery-address-input-payment-method-selection-order-summary-review-and-order-confirmation-page-with-order-id-and-estimated-delivery-time",
+      "featureTitle": "Create a checkout flow with delivery address input, payment method selection, order summary review, and order confirmation page with order ID and estimated delivery time",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AddressForm.tsx",
+        "frontend/src/components/PaymentMethodSelector.tsx",
+        "frontend/src/pages/CheckoutPage.tsx",
+        "frontend/src/pages/OrderConfirmationPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-user-authentication-using-internet-identity-to-enable-users-to-save-addresses-view-order-history-and-manage-their-profile",
+      "featureTitle": "Implement user authentication using Internet Identity to enable users to save addresses, view order history, and manage their profile",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/LoginButton.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/pages/OrderHistoryPage.tsx",
+        "frontend/src/pages/ProfilePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-order-tracking-functionality-showing-order-status-placed-preparing-out-for-delivery-delivered-with-a-visual-progress-indicator-and-estimated-delivery-countdown",
+      "featureTitle": "Implement order tracking functionality showing order status (placed, preparing, out for delivery, delivered) with a visual progress indicator and estimated delivery countdown",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/DeliveryCountdown.tsx",
+        "frontend/src/components/OrderStatusIndicator.tsx",
+        "frontend/src/pages/OrderTrackingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-the-interface-with-a-vibrant-food-focused-visual-theme-featuring-warm-orange-and-red-accent-colors-appetizing-food-photography-clean-modern-typography-generous-whitespace-and-smooth-transitions-that-create-an-inviting-and-professional-food-ordering-experience",
+      "featureTitle": "Design the interface with a vibrant, food-focused visual theme featuring warm orange and red accent colors, appetizing food photography, clean modern typography, generous whitespace, and smooth transitions that create an inviting and professional food ordering experience",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

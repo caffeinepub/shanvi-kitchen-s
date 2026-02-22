@@ -1,0 +1,200 @@
+{
+  "kind": "build_request",
+  "title": "Create food delivery website with Swiggy-like interface",
+  "projectName": "Shanvi Kitchen's",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a homepage with a hero section featuring a search bar for restaurants and dishes, prominent call-to-action buttons, and featured restaurant cards displaying restaurant images, names, cuisine types, ratings, and estimated delivery times",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make food delivery website  inter face like Swiggy"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero section displays search functionality prominently",
+        "Restaurant cards show image, name, cuisine type, rating, and delivery time",
+        "Layout is responsive and mobile-friendly"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a restaurant listing page with filters for cuisine type, rating, delivery time, and price range, displaying restaurant cards in a grid layout with sorting options (popularity, rating, delivery time, cost)",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "inter face like Swiggy"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Filters are functional and update restaurant list in real-time",
+        "Sorting options work correctly",
+        "Grid layout adapts to different screen sizes"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create a restaurant detail page showing restaurant banner, menu categorized by sections (appetizers, mains, desserts, beverages), dish cards with images, names, descriptions, prices, and customization options, with an add-to-cart button for each dish",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make food delivery website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Restaurant information is clearly displayed",
+        "Menu is organized by categories",
+        "Each dish shows complete information including image, description, and price",
+        "Add-to-cart functionality works for each dish"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement a shopping cart sidebar/panel that shows selected items, quantities, item customizations, subtotal, delivery fee, taxes, and total amount, with the ability to modify quantities or remove items",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "food delivery website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Cart displays all selected items with correct pricing",
+        "Users can modify quantities and remove items",
+        "Price calculations (subtotal, delivery, tax, total) are accurate",
+        "Cart persists during the session"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create a checkout flow with delivery address input, payment method selection, order summary review, and order confirmation page with order ID and estimated delivery time",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "food delivery website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can enter and save delivery addresses",
+        "Order summary displays all items and final pricing",
+        "Order confirmation shows order ID and delivery estimate",
+        "Order data is persisted in the backend"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement user authentication using Internet Identity to enable users to save addresses, view order history, and manage their profile",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make food delivery website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can log in with Internet Identity",
+        "Authenticated users can save delivery addresses",
+        "Users can view their order history",
+        "Profile information is stored securely in the backend"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Create backend data models and CRUD operations for restaurants (name, description, cuisine types, rating, delivery time, menu items), menu items (name, description, price, category, image, customization options), and orders (user ID, items, delivery address, status, total amount, timestamp)",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make food delivery website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Restaurant data can be created, read, updated, and deleted",
+        "Menu items are properly associated with restaurants",
+        "Orders are stored with complete information",
+        "All data structures follow Motoko best practices"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement order tracking functionality showing order status (placed, preparing, out for delivery, delivered) with a visual progress indicator and estimated delivery countdown",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "food delivery website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Order status updates are reflected in real-time",
+        "Visual progress indicator shows current order stage",
+        "Delivery countdown displays remaining time",
+        "Backend maintains order status state"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Design the interface with a vibrant, food-focused visual theme featuring warm orange and red accent colors, appetizing food photography, clean modern typography, generous whitespace, and smooth transitions that create an inviting and professional food ordering experience",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "inter face like Swiggy"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color scheme uses warm, food-appropriate colors (orange, red accents)",
+        "Typography is clear and modern",
+        "Layout has appropriate whitespace",
+        "Animations and transitions are smooth and purposeful",
+        "Overall aesthetic evokes appetite and professionalism"
+      ]
+    }
+  ],
+  "constraints": [
+    "Must use Internet Identity for authentication, not third-party OAuth providers",
+    "All backend logic must be implemented in a single Motoko actor",
+    "Frontend must use React with TypeScript, Tailwind CSS, and React Query",
+    "Do not modify immutable paths in frontend (useInternetIdentity hooks, useActor, main.tsx, components/ui)"
+  ],
+  "nonGoals": [
+    "Real-time delivery tracking with GPS integration",
+    "Integration with third-party payment gateways beyond the platform's capabilities",
+    "SMS or push notifications for order updates",
+    "Multi-vendor restaurant management dashboard",
+    "Real-time chat with delivery personnel"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Appetizing hero banner showing variety of Indian food dishes in warm lighting (hero-banner.dim_1920x600.png)",
+      "Restaurant placeholder card image with generic food presentation (restaurant-placeholder.dim_400x300.png)",
+      "Empty cart illustration showing a friendly empty state (empty-cart.dim_300x300.png)",
+      "Order success celebration illustration with checkmark and food elements (order-success.dim_400x400.png)"
+    ],
+    "edits": []
+  }
+}

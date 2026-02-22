@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Food delivery website with Swiggy-like interface",
+  "architectural_notes": [
+    "Interface design inspired by Swiggy app",
+    "Web-based food delivery platform"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Appetizing hero banner showing variety of Indian food dishes in warm lighting (hero-banner.dim_1920x600.png)\n- Restaurant placeholder card image with generic food presentation (restaurant-placeholder.dim_400x300.png)\n- Empty cart illustration showing a friendly empty state (empty-cart.dim_300x300.png)\n- Order success celebration illustration with checkmark and food elements (order-success.dim_400x400.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-homepage-with-a-hero-section-featuring-a-search-bar-for-restaurants-and-dishes-prominent-call-to-action-buttons-and-featured-restaurant-cards-displaying-restaurant-images-names-cuisine-types-ratings-and-estimated-delivery-times",
+      "title": "Create a homepage with a hero section featuring a search bar for restaurants and dishes, prominent call-to-action buttons, and featured restaurant cards displaying restaurant images, names, cuisine types, ratings, and estimated delivery times",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-restaurant-listing-page-with-filters-for-cuisine-type-rating-delivery-time-and-price-range-displaying-restaurant-cards-in-a-grid-layout-with-sorting-options-popularity-rating-delivery-time-cost",
+      "title": "Implement a restaurant listing page with filters for cuisine type, rating, delivery time, and price range, displaying restaurant cards in a grid layout with sorting options (popularity, rating, delivery time, cost)",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-restaurant-detail-page-showing-restaurant-banner-menu-categorized-by-sections-appetizers-mains-desserts-beverages-dish-cards-with-images-names-descriptions-prices-and-customization-options-with-an-add-to-cart-button-for-each-dish",
+      "title": "Create a restaurant detail page showing restaurant banner, menu categorized by sections (appetizers, mains, desserts, beverages), dish cards with images, names, descriptions, prices, and customization options, with an add-to-cart button for each dish",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-shopping-cart-sidebar-panel-that-shows-selected-items-quantities-item-customizations-subtotal-delivery-fee-taxes-and-total-amount-with-the-ability-to-modify-quantities-or-remove-items",
+      "title": "Implement a shopping cart sidebar/panel that shows selected items, quantities, item customizations, subtotal, delivery fee, taxes, and total amount, with the ability to modify quantities or remove items",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-checkout-flow-with-delivery-address-input-payment-method-selection-order-summary-review-and-order-confirmation-page-with-order-id-and-estimated-delivery-time",
+      "title": "Create a checkout flow with delivery address input, payment method selection, order summary review, and order confirmation page with order ID and estimated delivery time",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-user-authentication-using-internet-identity-to-enable-users-to-save-addresses-view-order-history-and-manage-their-profile",
+      "title": "Implement user authentication using Internet Identity to enable users to save addresses, view order history, and manage their profile",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-order-tracking-functionality-showing-order-status-placed-preparing-out-for-delivery-delivered-with-a-visual-progress-indicator-and-estimated-delivery-countdown",
+      "title": "Implement order tracking functionality showing order status (placed, preparing, out for delivery, delivered) with a visual progress indicator and estimated delivery countdown",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-the-interface-with-a-vibrant-food-focused-visual-theme-featuring-warm-orange-and-red-accent-colors-appetizing-food-photography-clean-modern-typography-generous-whitespace-and-smooth-transitions-that-create-an-inviting-and-professional-food-ordering-experience",
+      "title": "Design the interface with a vibrant, food-focused visual theme featuring warm orange and red accent colors, appetizing food photography, clean modern typography, generous whitespace, and smooth transitions that create an inviting and professional food ordering experience",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create food delivery website interface similar to Swiggy",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Create backend data models and CRUD operations for restaurants (name, description, cuisine types, rating, delivery time, menu items), menu items (name, description, price, category, image, customization options), and orders (user ID, items, delivery address, status, total amount, timestamp)",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Shanvi kitchen's",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

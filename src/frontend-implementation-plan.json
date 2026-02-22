@@ -1,0 +1,312 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Create food delivery website with Swiggy-like interface",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create homepage with hero section, search bar, and featured restaurant cards",
+      "acceptanceCriteria": [
+        "Hero section displays search functionality prominently",
+        "Restaurant cards show image, name, cuisine type, rating, and delivery time",
+        "Layout is responsive and mobile-friendly"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create the main homepage component with a hero section featuring the generated hero banner image at frontend/public/assets/generated/hero-banner.dim_1920x600.png, search bar for restaurants/dishes, call-to-action buttons, and a grid of featured restaurant cards. Each card displays restaurant placeholder image at frontend/public/assets/generated/restaurant-placeholder.dim_400x300.png, name, cuisine types, rating, and delivery time. Use the authorization component to show login status. Fetch restaurants using getAllRestaurants backend method."
+        },
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "create",
+          "description": "Create a hero section component that displays the generated hero-banner.dim_1920x600.png from frontend/public/assets/generated/, includes a prominent search input for restaurants and dishes, and features call-to-action buttons. Implement responsive design with proper image sizing and overlay text."
+        },
+        {
+          "path": "frontend/src/components/RestaurantCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable restaurant card component that displays restaurant image (using frontend/public/assets/generated/restaurant-placeholder.dim_400x300.png as fallback), name, cuisine types (array of CuisineType enum), rating (number), and estimated delivery time. Include hover effects and click navigation to restaurant detail page."
+        },
+        {
+          "path": "frontend/src/hooks/useRestaurants.ts",
+          "operation": "create",
+          "description": "Create a custom hook using React Query to fetch all restaurants from the backend via getAllRestaurants method. Handle loading, error states, and data caching."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for HomePage at root path '/' and configure React Router navigation structure for the application."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement restaurant listing page with filters and sorting",
+      "acceptanceCriteria": [
+        "Filters are functional and update restaurant list in real-time",
+        "Sorting options work correctly",
+        "Grid layout adapts to different screen sizes"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/RestaurantListingPage.tsx",
+          "operation": "create",
+          "description": "Create restaurant listing page with filter sidebar for cuisine type (using CuisineType enum), rating range, delivery time, and price range. Display filtered restaurants in responsive grid using RestaurantCard component. Implement sorting dropdown for popularity, rating, delivery time, and cost. Use getAllRestaurants backend method and apply client-side filtering and sorting."
+        },
+        {
+          "path": "frontend/src/components/FilterSidebar.tsx",
+          "operation": "create",
+          "description": "Create a filter sidebar component with checkboxes for cuisine types (CuisineType enum values), sliders for rating and delivery time ranges, and price range selector. Emit filter changes to parent component for real-time restaurant list updates."
+        },
+        {
+          "path": "frontend/src/components/SortingDropdown.tsx",
+          "operation": "create",
+          "description": "Create a sorting dropdown component with options for popularity, rating, delivery time, and cost. Handle sort order changes and emit to parent component."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for RestaurantListingPage at path '/restaurants' and ensure navigation from HomePage search/filters leads to this page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Create restaurant detail page with menu and add-to-cart functionality",
+      "acceptanceCriteria": [
+        "Restaurant information is clearly displayed",
+        "Menu is organized by categories",
+        "Each dish shows complete information including image, description, and price",
+        "Add-to-cart functionality works for each dish"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/RestaurantDetailPage.tsx",
+          "operation": "create",
+          "description": "Create restaurant detail page that displays restaurant banner, name, description, and categorized menu sections. Fetch restaurant data using getRestaurantById backend method with restaurant ID from URL params. Organize menu items by category property, displaying each with MenuItem data including optional image (ExternalBlob using getDirectURL), name, description, price, and customization options. Include add-to-cart button for each dish that adds OrderedItem to cart context."
+        },
+        {
+          "path": "frontend/src/components/MenuItemCard.tsx",
+          "operation": "create",
+          "description": "Create a menu item card component that displays dish image (ExternalBlob.getDirectURL() or restaurant-placeholder.dim_400x300.png fallback from frontend/public/assets/generated/), name, description, price, customization options array, and an add-to-cart button. Handle customization selection modal/dropdown before adding to cart."
+        },
+        {
+          "path": "frontend/src/components/CustomizationModal.tsx",
+          "operation": "create",
+          "description": "Create a modal component for selecting dish customizations from the customizationOptions array before adding item to cart. Display checkboxes or radio buttons for available options and confirm button to add customized item to cart."
+        },
+        {
+          "path": "frontend/src/context/CartContext.tsx",
+          "operation": "create",
+          "description": "Create a React context for managing shopping cart state, including items array (OrderedItem type with menuItem, quantity, price, customization), add/remove/update quantity functions, and cart calculations (subtotal, delivery fee, tax, total). Persist cart in session storage."
+        },
+        {
+          "path": "frontend/src/hooks/useRestaurant.ts",
+          "operation": "create",
+          "description": "Create a custom hook using React Query to fetch a single restaurant by ID using getRestaurantById backend method. Handle loading, error states, and data caching with restaurantId as query key."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for RestaurantDetailPage at path '/restaurant/:id' and wrap application with CartContext provider to make cart state available throughout the app."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement shopping cart sidebar with item management",
+      "acceptanceCriteria": [
+        "Cart displays all selected items with correct pricing",
+        "Users can modify quantities and remove items",
+        "Price calculations (subtotal, delivery, tax, total) are accurate",
+        "Cart persists during the session"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/CartSidebar.tsx",
+          "operation": "create",
+          "description": "Create a slide-out cart sidebar component that displays all items from CartContext, showing menuItem name, quantity controls, customization text, item price, and remove button. Display calculated subtotal, delivery fee (fixed amount), taxes (percentage), and total amount. Include checkout button that navigates to checkout page. Make cart accessible from all pages via floating cart icon with item count badge."
+        },
+        {
+          "path": "frontend/src/components/CartButton.tsx",
+          "operation": "create",
+          "description": "Create a floating cart button component with item count badge that toggles the CartSidebar. Display cart icon and total item count from CartContext. Position fixed in bottom-right corner for easy access."
+        },
+        {
+          "path": "frontend/src/components/CartItem.tsx",
+          "operation": "create",
+          "description": "Create a cart item component that displays menuItem details, quantity selector buttons (increment/decrement), customization text if present, calculated price (quantity * menuItem.price), and remove button. Emit quantity changes and remove actions to CartContext."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create checkout flow with address, payment, and order confirmation",
+      "acceptanceCriteria": [
+        "Users can enter and save delivery addresses",
+        "Order summary displays all items and final pricing",
+        "Order confirmation shows order ID and delivery estimate",
+        "Order data is persisted in the backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CheckoutPage.tsx",
+          "operation": "create",
+          "description": "Create checkout page with multi-step flow: delivery address selection/input, payment method selection (PaymentMethod type: creditCard, cashOnDelivery, paypal), and order review. Display cart items from CartContext and price breakdown. Use saveDeliveryAddress and placeOrder backend methods. Require user authentication via authorization component before accessing checkout. On successful order placement, navigate to order confirmation page with order ID."
+        },
+        {
+          "path": "frontend/src/components/AddressForm.tsx",
+          "operation": "create",
+          "description": "Create address form component for DeliveryAddress input (street, city, state, zipCode, country). Load saved addresses using getUserAddresses backend method for authenticated users. Include option to save new address using saveDeliveryAddress. Validate all required fields."
+        },
+        {
+          "path": "frontend/src/components/PaymentMethodSelector.tsx",
+          "operation": "create",
+          "description": "Create payment method selector component supporting PaymentMethod union type options: creditCard (cardNumber, expiration, cvv fields), cashOnDelivery (no additional fields), and paypal (email field). Display radio buttons for method selection and conditional form fields based on selected method."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "create",
+          "description": "Create order confirmation page that displays success illustration from frontend/public/assets/generated/order-success.dim_400x400.png, order ID from URL params, order summary using getOrderSummary backend method (items, totalAmount, status, estimatedDeliveryTime), and link to order tracking page. Show celebratory messaging and next steps."
+        },
+        {
+          "path": "frontend/src/hooks/useUserAddresses.ts",
+          "operation": "create",
+          "description": "Create a custom hook using React Query to fetch user's saved delivery addresses via getUserAddresses backend method. Only fetch when user is authenticated. Handle loading and error states."
+        },
+        {
+          "path": "frontend/src/hooks/usePlaceOrder.ts",
+          "operation": "create",
+          "description": "Create a custom hook using React Query mutation to place orders via placeOrder backend method. Accept OrderedItem array, DeliveryAddress, and PaymentMethod as parameters. Return order ID on success and handle error states."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add routes for CheckoutPage at '/checkout' and OrderConfirmationPage at '/order/:orderId/confirmation'. Ensure CheckoutPage is protected and requires authentication using authorization component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement user authentication with Internet Identity for profile and order history",
+      "acceptanceCriteria": [
+        "Users can log in with Internet Identity",
+        "Authenticated users can save delivery addresses",
+        "Users can view their order history",
+        "Profile information is stored securely in the backend"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create login/logout button component using the authorization component's useInternetIdentity hook. Display login status and handle authentication flow. Clear React Query cache on logout. Follow the authorization component's login component pattern exactly."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create profile setup modal that appears on first login when getCallerUserProfile returns null. Prompt user for name (required) and optional email/phone. Use saveCallerUserProfile backend method to save UserProfile. Follow the authorization component's guidance for preventing modal flash by checking both actor availability and profile fetch completion."
+        },
+        {
+          "path": "frontend/src/pages/ProfilePage.tsx",
+          "operation": "create",
+          "description": "Create user profile page for authenticated users showing their name, email, phone from getCallerUserProfile backend method. Include edit functionality to update profile via saveCallerUserProfile. Display saved delivery addresses from getUserAddresses. Require authentication using authorization component."
+        },
+        {
+          "path": "frontend/src/pages/OrderHistoryPage.tsx",
+          "operation": "create",
+          "description": "Create order history page for authenticated users displaying list of past orders from getUserOrders backend method. Show order ID, date (timestamp), items summary, total amount, and current status. Include link to order tracking page for each order. Require authentication using authorization component."
+        },
+        {
+          "path": "frontend/src/hooks/useUserProfile.ts",
+          "operation": "create",
+          "description": "Create a custom hook using React Query to fetch current user profile via getCallerUserProfile backend method. Follow the authorization component's pattern for preventing profile setup modal flash by properly handling actor availability state. Only fetch when authenticated."
+        },
+        {
+          "path": "frontend/src/hooks/useUserOrders.ts",
+          "operation": "create",
+          "description": "Create a custom hook using React Query to fetch user's order history via getUserOrders backend method. Only fetch when user is authenticated. Handle loading and error states."
+        },
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "create",
+          "description": "Create application header component displaying app logo/name 'Shanvi Kitchen's', navigation links (home, restaurants, profile if authenticated, order history if authenticated), and LoginButton. Use authorization component's useInternetIdentity to check authentication status and display user's profile name instead of principal."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add Header component to main layout. Add routes for ProfilePage at '/profile' and OrderHistoryPage at '/orders', both protected requiring authentication. Add ProfileSetupModal to app root that checks authentication and profile existence to show setup prompt on first login."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement order tracking with status updates and delivery countdown",
+      "acceptanceCriteria": [
+        "Order status updates are reflected in real-time",
+        "Visual progress indicator shows current order stage",
+        "Delivery countdown displays remaining time",
+        "Backend maintains order status state"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/OrderTrackingPage.tsx",
+          "operation": "create",
+          "description": "Create order tracking page that displays order status using getOrderSummary backend method with order ID from URL params. Show visual progress indicator for OrderStatus stages (placed, preparing, outForDelivery, delivered) and countdown timer based on estimatedDeliveryTime. Display order items and total amount. Use polling or periodic refetch to update status. Require authentication using authorization component."
+        },
+        {
+          "path": "frontend/src/components/OrderStatusIndicator.tsx",
+          "operation": "create",
+          "description": "Create a visual progress indicator component that displays the four OrderStatus stages (placed, preparing, outForDelivery, delivered) as a horizontal timeline. Highlight completed stages and current stage. Accept current OrderStatus as prop."
+        },
+        {
+          "path": "frontend/src/components/DeliveryCountdown.tsx",
+          "operation": "create",
+          "description": "Create a countdown timer component that displays remaining delivery time. Calculate time remaining based on estimatedDeliveryTime (bigint minutes) from order summary. Update every second and display in human-readable format (HH:MM:SS or 'X minutes remaining')."
+        },
+        {
+          "path": "frontend/src/hooks/useOrderTracking.ts",
+          "operation": "create",
+          "description": "Create a custom hook using React Query to fetch order summary via getOrderSummary backend method. Configure automatic refetching every 30 seconds to poll for status updates. Accept orderId as parameter. Handle loading and error states."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for OrderTrackingPage at '/order/:orderId/track', protected requiring authentication. Ensure navigation from order confirmation and order history pages to tracking page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Design vibrant food-focused interface with warm colors and modern typography",
+      "acceptanceCriteria": [
+        "Color scheme uses warm, food-appropriate colors (orange, red accents)",
+        "Typography is clear and modern",
+        "Layout has appropriate whitespace",
+        "Animations and transitions are smooth and purposeful",
+        "Overall aesthetic evokes appetite and professionalism"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles with food-focused warm color palette using orange and red accent colors. Define CSS custom properties for primary colors (warm orange #FF6B35 or similar), secondary colors (red accents #E63946), neutral grays, and success/error colors. Set modern, readable typography with appropriate font families (system fonts or Google Fonts like Inter, Poppins). Add smooth transition defaults and ensure generous whitespace in layouts."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom color palette matching the warm, food-focused design: primary orange, secondary red, and complementary colors. Configure custom font families for modern typography. Add custom spacing scale for generous whitespace. Configure transition durations and easing functions for smooth animations. Set up responsive breakpoints for mobile-first design."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create a layout wrapper component that provides consistent structure across all pages with Header, main content area with appropriate padding and max-width, and optional Footer. Apply background colors and ensure responsive behavior. Use this layout for all pages in App.tsx routing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all page routes with Layout component to ensure consistent design application across the entire application. Ensure smooth page transitions using route-level fade animations."
+        }
+      ]
+    }
+  ]
+}
